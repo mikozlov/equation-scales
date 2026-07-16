@@ -1,28 +1,28 @@
-# ⚖️ Весы уравнений
+# ⚖️ Equation Scales
 
-Интерактивный тренажёр для наглядного объяснения решения линейных уравнений
-через метафору **весов (баланса)**.
+An interactive trainer that explains how to solve linear equations using the
+metaphor of a **balance scale**.
 
-Уравнение — это равновесие двух чаш. Всё, что делаешь с одной частью, нужно
-делать и с другой — тогда весы остаются в балансе, а значение `x` не меняется.
-Задача: убирать лишнее, пока не останется `x = число`.
+An equation is a balance between two pans. Whatever you do to one side you must
+do to the other — the scale stays level and the value of `x` doesn't change.
+The goal: strip away the extras until only `x = a number` remains.
 
-## Возможности
+## Features
 
-- Наглядные весы: блоки `x`, единицы `1` и отрицательные «долги» `−1`.
-- Действия сразу с обеими частями: `± n`, `± n·x`, `÷ n`, `× n`.
-- Пошаговый лог решения и подсказка следующего шага.
-- Точная арифметика на дробях (без ошибок округления).
-- Свои уравнения вида `A·x + B = C·x + D` и готовые примеры.
+- A visual balance: `x` blocks, `1` units, and negative "debt" `−1` pieces.
+- Operations applied to both sides at once: `± n`, `± n·x`, `÷ n`, `× n`.
+- Step-by-step solution log and a next-step hint.
+- Exact fraction arithmetic (no rounding errors).
+- Custom equations of the form `A·x + B = C·x + D`, plus ready-made examples.
 
-## Как открыть
+## How to open
 
-Это один самодостаточный файл `index.html` — никаких зависимостей.
-Просто откройте его в браузере или разместите на GitHub Pages.
+It's a single self-contained `index.html` — no dependencies.
+Just open it in a browser or host it on GitHub Pages.
 
-## Локально
+## Run locally
 
 ```bash
 python3 -m http.server 8000
-# затем откройте http://localhost:8000
+# then open http://localhost:8000
 ```

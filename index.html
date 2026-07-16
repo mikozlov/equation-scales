@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Весы уравнений — наглядное решение</title>
+<title>Equation Scales — Visual Equation Solving</title>
 <style>
   :root{
     --bg:#f4f1ea; --panel:#fffdf8; --ink:#2b2622; --muted:#8a8177;
@@ -146,8 +146,8 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>⚖️ Весы уравнений</h1>
-    <p class="sub">Уравнение — это равновесие. Всё, что делаешь с одной чашей, делай и с другой — тогда весы останутся в балансе, а значение <b>x</b> не изменится. Убирай лишнее, пока не останется <b>x = ?</b></p>
+    <h1>⚖️ Equation Scales</h1>
+    <p class="sub">An equation is a balance. Whatever you do to one pan, do to the other — the scale stays level and the value of <b>x</b> doesn't change. Strip away the extras until only <b>x = ?</b> is left.</p>
   </header>
 
   <div class="eq-display" id="eqDisplay"></div>
@@ -161,14 +161,14 @@
         <div class="arm left">
           <div class="string" id="stringL"></div>
           <div class="pan-wrap" id="panWrapL">
-            <div class="pan-label">Левая часть</div>
+            <div class="pan-label">Left side</div>
             <div class="pan" id="panL"></div>
           </div>
         </div>
         <div class="arm right">
           <div class="string" id="stringR"></div>
           <div class="pan-wrap" id="panWrapR">
-            <div class="pan-label">Правая часть</div>
+            <div class="pan-label">Right side</div>
             <div class="pan" id="panR"></div>
           </div>
         </div>
@@ -178,48 +178,48 @@
   </div>
 
   <div class="legend">
-    <span><i class="sw x"></i> блок <b>x</b> (неизвестное)</span>
-    <span><i class="sw u"></i> единица (число 1)</span>
-    <span><i class="sw n"></i> отрицательное (долг)</span>
+    <span><i class="sw x"></i> <b>x</b> block (the unknown)</span>
+    <span><i class="sw u"></i> unit (the number 1)</span>
+    <span><i class="sw n"></i> negative (a debt)</span>
   </div>
 
   <div class="panel">
-    <h3>Действия с обеими частями</h3>
+    <h3>Actions on both sides</h3>
     <div class="ops">
-      <div class="numbox"><label>число</label><input type="number" id="nVal" value="1" min="1" step="1"></div>
-      <button class="op u" data-op="subU">− n единиц</button>
-      <button class="op u" data-op="addU">+ n единиц</button>
+      <div class="numbox"><label>number</label><input type="number" id="nVal" value="1" min="1" step="1"></div>
+      <button class="op u" data-op="subU">− n units</button>
+      <button class="op u" data-op="addU">+ n units</button>
       <button class="op" data-op="subX">− n·x</button>
       <button class="op" data-op="addX">+ n·x</button>
-      <button class="op d" data-op="div">÷ на n</button>
-      <button class="op d" data-op="mul">× на n</button>
+      <button class="op d" data-op="div">÷ by n</button>
+      <button class="op d" data-op="mul">× by n</button>
       <span style="flex:1"></span>
-      <button class="btn-hint" id="btnHint">💡 Подсказать шаг</button>
-      <button class="btn-ghost" id="btnReset">↺ Сбросить</button>
+      <button class="btn-hint" id="btnHint">💡 Hint next step</button>
+      <button class="btn-ghost" id="btnReset">↺ Reset</button>
     </div>
     <div class="hintbox" id="hintbox"></div>
   </div>
 
   <div class="row" style="margin-top:18px">
     <div class="panel setup">
-      <h3>Своё уравнение</h3>
+      <h3>Your own equation</h3>
       <div class="fields">
         <input type="number" id="inA" value="2"> x <span>+</span>
         <input type="number" id="inB" value="3"> <span class="eqsign" style="color:var(--muted)">=</span>
         <input type="number" id="inC" value="0"> x <span>+</span>
         <input type="number" id="inD" value="7">
-        <button class="op d" id="btnApply" style="margin-left:6px">Задать</button>
+        <button class="op d" id="btnApply" style="margin-left:6px">Set</button>
       </div>
       <div class="presets" id="presets"></div>
     </div>
 
     <div class="panel">
-      <h3>Ход решения</h3>
+      <h3>Solution steps</h3>
       <ol class="log" id="log"></ol>
     </div>
   </div>
 
-  <footer>Наглядный тренажёр линейных уравнений • управляй чашами и добейся <b>x = число</b></footer>
+  <footer>A visual trainer for linear equations • work the pans until you reach <b>x = a number</b></footer>
 </div>
 
 <script>
@@ -251,7 +251,7 @@ function setEquation(a,b,c,d){
   if(dx!==0){ xVal=(d-b)/dx; } else { xVal=null; }
   stepNo=0;
   $('log').innerHTML='';
-  pushLog('Начальное уравнение');
+  pushLog('Starting equation');
   render(true);
   clearHint();
 }
@@ -327,17 +327,17 @@ function render(instant){
 function checkWin(){
   const st=$('status');
   if(xVal===null){
-    if(S.lc.eq(S.rc)&&S.lx.eq(S.rx)) st.textContent='Бесконечно много решений — части всегда равны при любом x.';
-    else st.textContent='Решений нет — части нельзя уравнять.';
+    if(S.lc.eq(S.rc)&&S.lx.eq(S.rx)) st.textContent='Infinitely many solutions — the sides are equal for any x.';
+    else st.textContent='No solution — the sides can never be made equal.';
     st.className='status'; return;
   }
   const solvedForm = (S.lx.eq(F(1))&&S.lc.isZero()&&S.rx.isZero()) ||
                      (S.rx.eq(F(1))&&S.rc.isZero()&&S.lx.isZero());
   if(solvedForm){
-    st.textContent='✔ Готово! x = '+ (S.lx.eq(F(1))? S.rc.str() : S.lc.str());
+    st.textContent='✔ Done! x = '+ (S.lx.eq(F(1))? S.rc.str() : S.lc.str());
     st.className='status win';
   } else {
-    st.textContent='Цель: получить  x = число';
+    st.textContent='Goal: reach  x = a number';
     st.className='status';
   }
 }
@@ -363,12 +363,12 @@ function apply(op){
   const fn=F(n);
   let why='';
   switch(op){
-    case 'subU': S.lc=S.lc.sub(fn);S.rc=S.rc.sub(fn); why='вычли '+n+' из обеих частей'; break;
-    case 'addU': S.lc=S.lc.add(fn);S.rc=S.rc.add(fn); why='прибавили '+n+' к обеим частям'; break;
-    case 'subX': S.lx=S.lx.sub(fn);S.rx=S.rx.sub(fn); why='вычли '+n+'·x из обеих частей'; break;
-    case 'addX': S.lx=S.lx.add(fn);S.rx=S.rx.add(fn); why='прибавили '+n+'·x к обеим частям'; break;
-    case 'div':  if(n===0)return; S.lx=S.lx.div(fn);S.lc=S.lc.div(fn);S.rx=S.rx.div(fn);S.rc=S.rc.div(fn); why='разделили обе части на '+n; break;
-    case 'mul':  S.lx=S.lx.mul(fn);S.lc=S.lc.mul(fn);S.rx=S.rx.mul(fn);S.rc=S.rc.mul(fn); why='умножили обе части на '+n; break;
+    case 'subU': S.lc=S.lc.sub(fn);S.rc=S.rc.sub(fn); why='subtracted '+n+' from both sides'; break;
+    case 'addU': S.lc=S.lc.add(fn);S.rc=S.rc.add(fn); why='added '+n+' to both sides'; break;
+    case 'subX': S.lx=S.lx.sub(fn);S.rx=S.rx.sub(fn); why='subtracted '+n+'·x from both sides'; break;
+    case 'addX': S.lx=S.lx.add(fn);S.rx=S.rx.add(fn); why='added '+n+'·x to both sides'; break;
+    case 'div':  if(n===0)return; S.lx=S.lx.div(fn);S.lc=S.lc.div(fn);S.rx=S.rx.div(fn);S.rc=S.rc.div(fn); why='divided both sides by '+n; break;
+    case 'mul':  S.lx=S.lx.mul(fn);S.lc=S.lc.mul(fn);S.rx=S.rx.mul(fn);S.rc=S.rc.mul(fn); why='multiplied both sides by '+n; break;
   }
   flash();
   pushLog(why);
@@ -379,8 +379,7 @@ function apply(op){
 /* enable/disable ops that would create fractions or aren't useful */
 function updateButtons(){
   const n=parseInt($('nVal').value,10)||0;
-  const divOk = n>1 && [S.lx,S.lc,S.rx,S.rc].every(f=>f.mul(F(1)).div(F(n)).isInt()===false?true:true);
-  // keep div always allowed (fractions are valid); just disable div by <2
+  // division/multiplication only make sense for n >= 2
   document.querySelector('[data-op=div]').disabled = !(n>=2);
   document.querySelector('[data-op=mul]').disabled = !(n>=2);
 }
@@ -389,23 +388,23 @@ function updateButtons(){
 function clearHint(){ $('hintbox').classList.remove('show'); $('hintbox').textContent=''; }
 function hint(){
   const hb=$('hintbox'); let msg='';
-  if(xVal===null){ msg='У этого уравнения нет единственного решения — изолировать x не получится.'; hb.textContent=msg;hb.classList.add('show');return;}
-  // 1) collect x on left: if rx != 0, subtract rx·x from both
+  if(xVal===null){ msg='This equation has no unique solution — x cannot be isolated.'; hb.textContent=msg;hb.classList.add('show');return;}
+  // 1) collect x on left: if rx != 0, move rx·x to the left
   if(!S.rx.isZero()){
-    if(S.rx.isInt()) msg='Собери x слева: вычти '+Math.abs(S.rx.n)+'·x '+(S.rx.n>0?'':'(добавь) ')+'из обеих частей. Впиши '+Math.abs(S.rx.n)+' и нажми «'+(S.rx.n>0?'− n·x':'+ n·x')+'».';
-    else msg='Приведи коэффициенты при x к целым, затем перенеси x в одну часть.';
+    if(S.rx.isInt()) msg='Collect x on the left: '+(S.rx.n>0?'subtract':'add')+' '+Math.abs(S.rx.n)+'·x '+(S.rx.n>0?'from':'to')+' both sides. Enter '+Math.abs(S.rx.n)+' and press "'+(S.rx.n>0?'− n·x':'+ n·x')+'".';
+    else msg='Turn the x-coefficients into whole numbers, then move x onto one side.';
   } else if(!S.lc.isZero()){
-    // 2) move constants right: remove lc from both
+    // 2) move the constant to the right: remove lc from both sides
     const v=S.lc;
-    if(v.isInt()) msg='Убери свободный член слева: '+(v.n>0?'вычти '+v.n:'прибавь '+(-v.n))+' из обеих частей. Впиши '+Math.abs(v.n)+' и нажми «'+(v.n>0?'− n единиц':'+ n единиц')+'».';
-    else msg='Убери дробный свободный член слева, вычитая его из обеих частей.';
+    if(v.isInt()) msg='Clear the constant on the left: '+(v.n>0?'subtract '+v.n:'add '+(-v.n))+' '+(v.n>0?'from':'to')+' both sides. Enter '+Math.abs(v.n)+' and press "'+(v.n>0?'− n units':'+ n units')+'".';
+    else msg='Clear the fractional constant on the left by subtracting it from both sides.';
   } else if(!S.lx.eq(F(1))){
     // 3) divide
-    if(S.lx.isInt()&&S.lx.n>1) msg='Осталось разделить обе части на '+S.lx.n+', чтобы получить один x. Впиши '+S.lx.n+' и нажми «÷ на n».';
-    else if(S.lx.isInt()&&S.lx.n<0) msg='Раздели обе части на '+S.lx.n+' (или умножь на −1), чтобы x стал положительным.';
-    else msg='Умножь обе части, чтобы избавиться от дробного коэффициента при x.';
+    if(S.lx.isInt()&&S.lx.n>1) msg='Now divide both sides by '+S.lx.n+' to get a single x. Enter '+S.lx.n+' and press "÷ by n".';
+    else if(S.lx.isInt()&&S.lx.n<0) msg='Divide both sides by '+S.lx.n+' (or multiply by −1) so x becomes positive.';
+    else msg='Multiply both sides to clear the fractional coefficient of x.';
   } else {
-    msg='✔ Уже решено: x = '+S.rc.str()+'. Отличная работа!';
+    msg='✔ Already solved: x = '+S.rc.str()+'. Great job!';
   }
   hb.textContent='💡 '+msg; hb.classList.add('show');
 }
@@ -437,7 +436,7 @@ $('btnReset').onclick=()=>setEquation(initA,initB,initC,initD);
 $('btnApply').onclick=()=>{
   const a=parseInt($('inA').value,10)||0, b=parseInt($('inB').value,10)||0,
         c=parseInt($('inC').value,10)||0, d=parseInt($('inD').value,10)||0;
-  if(a-c===0){ alert('Нужно, чтобы коэффициенты при x в двух частях были разными (иначе x не находится однозначно).'); return; }
+  if(a-c===0){ alert('The x-coefficients on the two sides must differ (otherwise x is not uniquely determined).'); return; }
   setEquation(a,b,c,d);
 };
 $('nVal').oninput=updateButtons;
